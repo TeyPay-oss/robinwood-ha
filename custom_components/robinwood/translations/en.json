@@ -24,9 +24,14 @@
         "title": "Einstellungen",
         "data": {
           "scan_interval": "Abfrageintervall (Sekunden)",
-          "host": "IP address of the 4Heat module"
+          "host": "IP address of the 4Heat module",
+          "power_parameter": "Parameter of the set power level"
         }
       }
+    },
+    "error": {
+      "invalid_parameter": "Enter a 5-digit parameter number.",
+      "parameter_not_writable": "The module does not report this parameter as a setting (B)."
     }
   },
   "services": {
@@ -45,6 +50,20 @@
         "nur_treffer": {
           "name": "Only hits",
           "description": "Only return parameters with a value"
+        }
+      }
+    },
+    "parameter_schreiben": {
+      "name": "Write parameter",
+      "description": "Writes a setting (B) that the module itself reports and reads it back to check the stove took it. The boiler setpoint stays within the stove's limits.",
+      "fields": {
+        "parameter": {
+          "name": "Parameter",
+          "description": "5-digit parameter number, e.g. 20180 (boiler setpoint)"
+        },
+        "wert": {
+          "name": "Value",
+          "description": "New raw value (integer)"
         }
       }
     }

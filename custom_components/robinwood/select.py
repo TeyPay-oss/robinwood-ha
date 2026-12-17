@@ -7,7 +7,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import RobinWoodConfigEntry
-from .const import P_COMBUSTION, P_POWER_MAX, P_POWER_SET
+from .const import P_COMBUSTION, P_POWER_MAX
 from .entity import RobinWoodEntity
 
 AUTO = "Auto"
@@ -64,11 +64,11 @@ class RWPowerSelect(RobinWoodEntity, SelectEntity):
 
     @property
     def available(self) -> bool:
-        return super().available and self.value(P_POWER_SET) is not None
+        return super().available and self.value(self.coordinator.power_pid) is not None
 
     @property
     def current_option(self) -> str | None:
-        return power_label(self.value(P_POWER_SET), self._levels())
+        return power_label(self.value(self.coordinator.power_pid), self._levels())
 
     @property
     def extra_state_attributes(self):
@@ -82,4 +82,4 @@ class RWPowerSelect(RobinWoodEntity, SelectEntity):
             raw = int(option.lstrip("P"))
             if not 1 <= raw <= n:
                 raise ValueError(f"Ungültige Leistung: {option}")
-        await self.coordinator.async_write(P_POWER_SET, raw)
+        await self.coordinator.async_write(self.coordinator.power_pid, raw)

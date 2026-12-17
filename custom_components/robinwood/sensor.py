@@ -215,14 +215,14 @@ class RWPowerSensor(RobinWoodEntity, SensorEntity):
             levels = int(self.value(P_POWER_MAX))
         except (TypeError, ValueError):
             levels = 5
-        raw = self.value(P_POWER_SET)
+        raw = self.value(self.coordinator.power_pid)
         if raw is None:
             return None
         return power_label(raw, levels) or f"Wert {int(raw)}"
 
     @property
     def extra_state_attributes(self):
-        return {"rohwert": self.value(P_POWER_SET)}
+        return {"rohwert": self.value(self.coordinator.power_pid)}
 
 
 class RWCurrentPowerSensor(RobinWoodEntity, SensorEntity):

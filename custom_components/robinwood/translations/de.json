@@ -24,9 +24,14 @@
         "title": "Einstellungen",
         "data": {
           "scan_interval": "Abfrageintervall (Sekunden)",
-          "host": "IP-Adresse des 4Heat-Moduls"
+          "host": "IP-Adresse des 4Heat-Moduls",
+          "power_parameter": "Parameter der eingestellten Leistung"
         }
       }
+    },
+    "error": {
+      "invalid_parameter": "Bitte eine 5-stellige Parameternummer eingeben.",
+      "parameter_not_writable": "Diesen Parameter meldet das Modul nicht als Einstellwert (B)."
     }
   },
   "services": {
@@ -45,6 +50,20 @@
         "nur_treffer": {
           "name": "Nur Treffer",
           "description": "Nur Parameter mit Wert zurückgeben"
+        }
+      }
+    },
+    "parameter_schreiben": {
+      "name": "Parameter schreiben",
+      "description": "Schreibt einen Einstellwert (B), den das Modul selbst meldet, und prüft per Rücklesen, ob der Ofen ihn übernommen hat. Die Kesselsolltemperatur bleibt in den Grenzen des Ofens.",
+      "fields": {
+        "parameter": {
+          "name": "Parameter",
+          "description": "5-stellige Parameternummer, z. B. 20180 (Kesselsolltemperatur)"
+        },
+        "wert": {
+          "name": "Wert",
+          "description": "Neuer Rohwert (ganze Zahl)"
         }
       }
     }
