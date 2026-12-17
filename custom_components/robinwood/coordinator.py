@@ -17,9 +17,11 @@ from .const import (
     CODE_OFF,
     CODE_ON,
     CODE_UNLOCK,
+    CONF_POWER_PID,
     CONF_SCAN_INTERVAL,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
+    P_POWER_SET,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -42,6 +44,15 @@ class RobinWoodCoordinator(DataUpdateCoordinator[StoveData]):
         self.client = client
         self._failures = 0
         self._polls = 0
+        # Parameter der eingestellten Leistung (Optionen); Standard wie beim RW 8-35
+        self.power_pid: str = entry.options.get(CONF_POWER_PID) or P_POWER_SET
+
+    def is_writable(self, pid: str) -> bool:
+        """Nur Werte, die das Modul selbst als Einstellwert (Marker B) meldet, sind beschreibbar."""
+        if self.data is None:
+            return False
+        reading = self.data.readings.get(pid)
+        return reading is not None and reading.marker == "B"
 
     async def _async_update_data(self) -> StoveData:
         try:

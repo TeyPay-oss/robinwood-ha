@@ -19,3 +19,21 @@ parameter_lesen:
       default: true
       selector:
         boolean:
+parameter_schreiben:
+  fields:
+    parameter:
+      required: true
+      example: 20180
+      selector:
+        number:
+          min: 10000
+          max: 69999
+          mode: box
+    wert:
+      required: true
+      example: 70
+      selector:
+        number:
+          min: 0
+          max: 999999
+          mode: box

@@ -14,6 +14,7 @@ Local control of **Robin Wood pellet stoves / boilers** that use the **4Heat Wi�
 |---|---|
 | `switch` **Stove** | on / off |
 | `select` **Combustion power** | P1 … P5 or Auto (as on the display); attribute `aktuell` shows the level currently running |
+| `number` **Boiler setpoint** | boiler target temperature (parameter 20180), limited to the range the stove reports (20005/20006); only created on stoves that report 20180 as a setting |
 | `sensor` **Combustion power (current)** | level the stove actually runs at, also in Auto mode |
 | `button` **Acknowledge fault** | unlock after a "Block" |
 | `binary_sensor` **Fault** | on when an error or block is active |
@@ -23,6 +24,7 @@ Local control of **Robin Wood pellet stoves / boilers** that use the **4Heat Wi�
 | `button` **Refresh now** | immediate poll |
 | Diagnostics | every other parameter the module reports, as raw values (disabled by default) |
 | Action `robinwood.parameter_lesen` | read arbitrary info parameters (3xxxx/5xxxx) – read only, useful to map other models |
+| Action `robinwood.parameter_schreiben` | write a setting the module itself reports as writable (marker `B`), read back to confirm; the boiler setpoint and its limits stay consistent |
 
 Tested with a Robin Wood RW 8‑35 pellet boiler. Other stoves with a 4Heat module may work but parameter numbers can differ — issues with your findings are welcome.
 
@@ -34,6 +36,8 @@ Tested with a Robin Wood RW 8‑35 pellet boiler. Other stoves with a 4Heat modu
 3. **Settings → Devices & services → Add integration → Robin Wood** and enter the IP address of the 4Heat module.
 
 **Tip:** give the module a fixed IP address in your router. Host and polling interval can be changed later under *Configure*.
+
+**Power parameter:** the RW 8‑35 reports its set power level as parameter 20813. Other boilers use another number (it is the `B2xxxx` value that shows 1 … n, or n+1 for Auto, next to `20211` = number of levels). Enter it under *Configure → Parameter of the set power level*; only settings the module reports are accepted.
 
 ## Notes
 
@@ -54,7 +58,7 @@ Lokale Integration für Robin-Wood-Pelletöfen/-kessel mit **4Heat-WLAN-Modul** 
 
 > ⚠️ **Inoffizielles Projekt**, ohne Verbindung zu Robin Wood, 4Heat oder Tiemme. Die Integration kann die Heizung ein-/ausschalten und die Leistung ändern – **Nutzung auf eigene Gefahr**.
 
-**Installation:** Einstellungen → Marketplace → „Robin Wood“ installieren, HA neu starten, dann unter *Geräte & Dienste → Integration hinzufügen → Robin Wood* die IP des Moduls eintragen. Am besten im Router eine feste IP für das Modul vergeben; IP und Abfrageintervall lassen sich später unter *Konfigurieren* ändern.
+**Installation:** Einstellungen → Marketplace → „Robin Wood“ installieren, HA neu starten, dann unter *Geräte & Dienste → Integration hinzufügen → Robin Wood* die IP des Moduls eintragen. Am besten im Router eine feste IP für das Modul vergeben; IP und Abfrageintervall lassen sich später unter *Konfigurieren* ändern. Dort lässt sich auch der Parameter der eingestellten Leistung ändern, falls der Kessel sie nicht als 20813 meldet. Die **Kesselsolltemperatur** (20180) erscheint als Zahl-Entität, begrenzt auf den Bereich, den der Ofen meldet (20005/20006); die Aktion `robinwood.parameter_schreiben` schreibt jeden Einstellwert (`B`), den das Modul meldet, und prüft per Rücklesen.
 
 **Hinweise:** Das Modul verträgt nur einen Client gleichzeitig und keine schnellen Verbindungsfolgen – App beim Betrieb schließen, Abfrageintervall ≥ 60 s.
 

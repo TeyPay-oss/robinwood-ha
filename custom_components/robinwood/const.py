@@ -5,6 +5,8 @@ from __future__ import annotations
 DOMAIN = "robinwood"
 
 CONF_SCAN_INTERVAL = "scan_interval"
+# Parameter der eingestellten Leistung; Standard 20813 (RW 8-35), andere Kessel melden sie unter anderer Nummer
+CONF_POWER_PID = "power_parameter"
 DEFAULT_PORT = 80
 DEFAULT_SCAN_INTERVAL = 30  # Sekunden
 MIN_SCAN_INTERVAL = 15
@@ -30,6 +32,8 @@ P_POWER_MAX = "20211"  # Anzahl Leistungsstufen
 P_POWER_MIN = "20212"
 P_POWER_WOOD = "20803"
 P_THERMOSTAT = "20180"
+P_THERMOSTAT_MIN = "20005"  # untere Grenze der Kesselsolltemperatur (wie am Ofen eingestellt)
+P_THERMOSTAT_MAX = "20006"  # obere Grenze der Kesselsolltemperatur
 P_COMBUSTION = "30011"
 P_FAN_SET = "30008"  # Ventilator Solldrehzahl (rpm)
 P_FAN = "30025"  # Ventilator Drehzahl (rpm)
